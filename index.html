@@ -1,0 +1,129 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="description" content="Harish Chandra Thakur builds backend systems, data pipelines and AI tools. Explore his work at Dumroo.ai, projects and open-source contributions."><title>Harish Chandra Thakur — Software Developer</title>
+<link rel="preload" href="space.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="style.css"><script src="opening.js"></script><div id="progress"></div>
+<canvas id="trail" aria-hidden="true"></canvas><header><a class="logo" href="#home" aria-label="Home"><img src="hct.svg" alt="HCT" width="62" height="28"></a><button id="menu" aria-expanded="false" aria-controls="links">Menu</button><nav id="links"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#matching">Work demos</a><a href="#skills">Skills</a><a href="#open-source">Open source</a></nav><a class="btn primary" href="#contact">Get in touch</a></header><canvas id="space" aria-hidden="true"></canvas><main>
+<section id="home"><div><small class="status">Software developer at Dumroo.ai</small><h1>Harish Chandra Thakur</h1><p>I build backend systems and AI tools for schools. My pipelines have processed over 2 million records, from attendance logs to exam scores.</p><div class="actions"><a class="btn primary" href="#experience">Explore my work</a><a class="btn" href="Harish-Thakur.pdf" target="_blank">View résumé</a></div></div></section><div class="wrap">
+<section id="experience"><h2>Experience</h2><div class="career">
+<figure class="career-art" aria-hidden="true"><canvas id="career-mark" width="800" height="460"></canvas><figcaption id="career-label">Dumroo.ai</figcaption></figure>
+<div class="timeline">
+<article><small>June 2026 – Present</small><h3>Software developer at Dumroo.ai</h3><p>Dumroo.ai promoted me after six months. I now own PostgreSQL and Supabase across development, staging and production.</p><a href="#matching">Explore my work at Dumroo.ai</a></article>
+<article><small>December 2025 – May 2026</small><h3>Software development intern at Dumroo.ai</h3><p>I joined Dumroo.ai while finishing my degree. My work brought together two sides of school software — the data that districts send in and the tools teachers use every day.</p><a href="#matching">Explore my work at Dumroo.ai</a></article>
+<article><small>2022 – 2026</small><h3>Bangalore Institute of Technology</h3><p>I studied Information Science for my Bachelor of Engineering. In competitive programming, I placed 352nd out of 550,000 participants in TCS CodeVita Season 13. I also finished in the national top ten at the FinWiz Fintech Challenge.</p></article></div></div><h3>Engineering at Dumroo.ai</h3><p>My pipelines processed over 2 million records. All 48 production checks passed, with no missing or extra rows in the tables I verified.</p>
+<div id="matching">
+<p class="prompt">Choose a system to try an interactive example.</p>
+<details id="identity"><summary>District data pipelines</summary><div class="example">
+ <small>Interactive example · Fictional data</small>
+ <h3>When two students share an ID</h3>
+ <p>Districts can assign the same ID to different students. My import pipeline matches records within each district. Try both methods to see which records survive.</p>
+ <div class="switch" role="group" aria-label="Match records by">
+  <button aria-pressed="true">ID only</button><button aria-pressed="false">District + ID</button>
+ </div>
+ <div class="diagram">
+  <div><small>School exports</small><div id="inputs" class="inputs"></div></div>
+  <svg id="routes" preserveAspectRatio="none" viewBox="0 0 200 176" aria-hidden="true"></svg>
+  <div><small>After matching</small><div id="outputs" class="outputs"></div></div>
+ </div>
+ <div role="status" id="result" class="result"></div>
+</div>
+
+</details>
+</div></section>
+<section id="projects"><h2>Selected projects</h2><div class="grid">
+<article><h3>Interview Studio</h3><p>Turns company research into editable interview kits and study plans. A resumable queue keeps long research jobs running through interruptions.</p><small>Next.js · MongoDB · Gemini</small>
+<details class="walkthrough"><summary>How it works</summary>
+<div class="lab" id="interview-demo">
+ <small>Interactive example · Fictional companies</small>
+ <h4>Build a three-day prep kit</h4>
+ <label>Company<select id="company"><option>Relay Freight</option><option>Juniper Learning</option></select></label>
+ <label>Role<select id="role"><option>Backend engineer</option><option>Data engineer</option></select></label>
+ <div class="output"><small>Sample research brief</small><p id="brief"></p></div>
+ <button class="primary" id="build">Build my plan</button>
+ <div id="kit" hidden>
+ <label>Practice question<textarea id="question" rows="3"></textarea></label>
+ <div id="days"></div>
+ <output id="completion" aria-live="polite"></output>
+ </div>
+</div><p>I validate the research output with Zod before saving it. If a long job stops, the queue can resume it without starting the entire preparation kit over.</p></details><a href="https://interview-studio-sxvl.onrender.com/">Live app</a><a href="https://github.com/hcthakur2004/Interview-studio">GitHub</a></article>
+<article><h3>SmartClipping</h3><p>A local studio for turning long recordings into captioned vertical clips. I added scheduled publishing and upload verification, with 337 tests passing.</p><small>Python · FFmpeg · Whisper</small>
+<details class="walkthrough"><summary>How it works</summary>
+<div class="lab" id="clipping-demo">
+ <small>Interactive example · Simulated footage</small>
+ <h4>Cut a vertical short</h4>
+ <p>Select part of a 15-second recording. Edit the caption and play your cut.</p>
+ <div class="cut">
+ <div class="screen" role="img" aria-label="Vertical preview of an animated gold audio waveform with your caption">
+ <span id="timecode"></span>
+ <svg id="signal" viewBox="0 0 150 96" aria-hidden="true"></svg>
+ <b id="subtitle"></b>
+ </div>
+ <div class="edits">
+ <label>Start <output id="startTime"></output><input type="range" id="start" min="0" max="14" value="3"></label>
+ <label>End <output id="endTime"></output><input type="range" id="end" min="1" max="15" value="10"></label>
+ <label>Caption<textarea id="caption" maxlength="54" rows="3">Make every second count.</textarea></label>
+ </div></div>
+ <div class="track"><div id="selection"></div><i id="head"></i></div>
+ <div class="playback"><button id="play" class="primary">Play cut</button><span id="duration"></span></div>
+</div><p>I split transcription into chunks, made captions editable and tracked each upload ID. The publishing queue confirms delivery before cleaning up temporary media.</p></details><a href="mailto:hcthakur2004@gmail.com?subject=SmartClipping%20demo">Request a demo</a></article>
+<article><h3>JEE Physics Q&A</h3><p>Students can ask a physics question and trace the answer back to its source. The retrieval system searches over 1,400 pages of textbooks.</p><small>FastAPI · ChromaDB · React</small>
+<details class="walkthrough"><summary>How it works</summary>
+<div class="lab" id="physics-demo">
+ <small>Interactive example · Local sample notes</small>
+ <h4>Trace an answer to its source</h4>
+ <label>Choose a question<select id="problem"><option>What is the net force?</option><option>What is the kinetic energy?</option><option>What is the momentum?</option></select></label>
+ <label>Mass <output id="massValue"></output><input id="mass" type="range" min="1" max="10" value="3"></label>
+ <label><span id="variable"></span> <output id="value"></output><input id="quantity" type="range" min="1" max="12" value="4"></label>
+ <button id="solve" class="primary">Find answer</button>
+ <div id="answer" class="output" aria-live="polite" hidden>
+ <small>Worked answer</small><strong id="equation"></strong>
+ <button id="reveal" aria-expanded="false" aria-controls="source">Show source</button>
+ <div id="source" hidden><small id="citation"></small><p id="passage"></p></div>
+ </div>
+</div><p>I index textbook passages in ChromaDB. The app retrieves relevant passages for a question and returns citations so students can check the explanation against the book.</p></details><a href="https://github.com/hcthakur2004/AI-powered-Q-A-system-for-JEE-Physics-using-RAG">GitHub</a></article></div></section>
+<section id="skills"><h2>My engineering toolkit</h2><div class="skill-gallery"><figure class="skill-figure" aria-hidden="true"><canvas id="skill-mark" width="800" height="460"></canvas><figcaption id="skill-label">TypeScript</figcaption></figure><div id="skill-list"><div class="skill-set"><h3>Full stack</h3><div><button type="button" aria-pressed="false">TypeScript</button><button type="button" aria-pressed="false">JavaScript</button><button type="button" aria-pressed="false">React</button><button type="button" aria-pressed="false">Next.js</button><button type="button" aria-pressed="false">Node.js</button><button type="button" aria-pressed="false">Express</button><button type="button" aria-pressed="false">FastAPI</button><button type="button" aria-pressed="false">Java</button><button type="button" aria-pressed="false">C++</button></div></div>
+<div class="skill-set"><h3>Data engineering</h3><div><button type="button" aria-pressed="false">Python</button><button type="button" aria-pressed="false">SQL</button><button type="button" aria-pressed="false">PostgreSQL</button><button type="button" aria-pressed="false">Supabase</button><button type="button" aria-pressed="false">ETL</button><button type="button" aria-pressed="false">Data modeling</button><button type="button" aria-pressed="false">Reconciliation</button><button type="button" aria-pressed="false">Row-level security</button></div></div>
+<div class="skill-set"><h3>AI & delivery</h3><div><button type="button" aria-pressed="false">Retrieval-augmented generation</button><button type="button" aria-pressed="false">ChromaDB</button><button type="button" aria-pressed="false">Gemini</button><button type="button" aria-pressed="false">Docker</button><button type="button" aria-pressed="false">CI/CD</button><button type="button" aria-pressed="false">Pytest</button><button type="button" aria-pressed="false">Vitest</button></div></div>
+</div></div></section>
+<section id="open-source"><h2>Open source</h2><p>17 merged pull requests across 6 repositories. Choose a repository and a PR to compare the behavior before and after my change using sample inputs.</p><div class="repo-gallery">
+ <figure class="repo-figure" aria-hidden="true"><canvas id="mark" width="800" height="460"></canvas><figcaption id="mark-label">17 merged pull requests</figcaption></figure>
+ <div id="contributions">
+<details id="pr-4696">
+ <summary><span>OpenLineage #4696</span>Restore HTTP debugging after failures</summary>
+ <div class="lab">
+ <small>Python · HTTP transport</small>
+ <h3>What happens when a request fails?</h3>
+ <p>OpenLineage temporarily disabled HTTP debugging while sending an event. If preparing or sending the request raised an exception, debugging could stay off for later requests.</p>
+ <label>Simulated event
+ <select id="event-case"><option value="send">Connection fails</option><option value="prepare">Preparation fails</option><option value="success">Request succeeds</option></select></label>
+ <label>Initial debug level<select id="level"><option>1</option><option>2</option><option>0</option></select></label>
+ <div class="compare" aria-live="polite"></div>
+ <p><b>My fix</b> I moved the reset into a Python <code>finally</code> block. The original exception still reaches the caller, and the next request gets the original debug setting.</p>
+ <a class="btn" href="https://github.com/OpenLineage/OpenLineage/pull/4696" target="_blank" rel="noopener">View PR on GitHub</a>
+ </div></details>
+<details id="pr-8993">
+ <summary><span>Apicurio Registry #8993</span>Test JSON serialization and recovery</summary>
+ <div class="lab">
+ <small>Java · Regression tests</small>
+ <h3>Would a broken JSON format get caught?</h3>
+ <p>A rule parameter should appear directly in JSON and survive a round trip back to Java. My PR added a test for both steps. Try a simulated regression below.</p>
+ <label>Test scenario<select id="json-case"><option value="nested">Extra wrapper appears</option><option value="missing">Value lost when reading</option><option value="valid">Correct round trip</option></select></label>
+ <div class="payload"><small>Serialized rule parameter</small><code id="payload"></code></div>
+ <div class="compare" aria-live="polite"></div>
+ <p><b>My change</b> I added an exact JSON assertion and checked that the deserialized parameter still contains <code>newField</code>. I also updated API tests to use typed Java objects.</p>
+ <a class="btn" href="https://github.com/Apicurio/apicurio-registry/pull/8993" target="_blank" rel="noopener">View PR on GitHub</a>
+ </div></details>
+<details id="pr-7269">
+ <summary><span>KubeVela #7269</span>Keep equals signs inside SDK values</summary>
+ <div class="lab">
+ <small>Go · Argument parsing</small>
+ <h3>Where does the value end?</h3>
+ <p>An SDK argument uses the first equals sign to separate its key and value. A proxy URL can contain more equals signs in its query string.</p>
+ <label>Try editing the GoProxy value<input id="proxy" type="text" autocomplete="off" spellcheck="false" maxlength="160" value="https://x.test?a=b=c"></label>
+ <div class="presets"><button>Simple URL</button><button>One extra =</button><button>Two extra =</button></div>
+ <div class="payload"><small>Full argument</small><code id="argument"></code></div>
+ <div class="compare" aria-live="polite"></div>
+ <p><b>My fix</b> I replaced <code>strings.Split</code> with <code>strings.SplitN(arg, "=", 2)</code>. The parser keeps the entire value, and a regression test covers the proxy URL above.</p>
+ <a class="btn" href="https://github.com/kubevela/kubevela/pull/7269" target="_blank" rel="noopener">View PR on GitHub</a>
+ </div></details>
+</div></div></section>
+<section id="contact">
+<div class="contact-emblem" aria-hidden="true"><canvas id="contact-mark" width="800" height="460"></canvas></div>
+<h2>Let’s work together.</h2><p>I’m interested in backend, full-stack, data engineering and applied AI roles.</p><div class=actions><a class="btn primary" href="mailto:hcthakur2004@gmail.com">hcthakur2004@gmail.com</a><a class=btn href="https://linkedin.com/in/harish-chandra-thakur-b0ab9424a">LinkedIn</a><a class=btn href="https://github.com/hcthakur2004">GitHub</a></div><footer><button id="copy">Copy email</button><a href="Harish-Thakur.pdf">Software résumé</a><a href="Data-Engineering.pdf">Data engineering résumé</a></footer><small id="copied" role="status"></small></section></div></main><script src="work.js"></script><script src="projects.js"></script><script src="marks.js"></script><script src="skills-data.js"></script><script src="contact-data.js"></script><script src="timeline-data.js"></script><script src="morph.js"></script><script src="contributions.js"></script><aside id="orbit-note" hidden role="status" aria-live="polite"><strong></strong><span></span></aside><script src="gravity.js"></script></html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 28">
+ <defs>
+  <pattern id="dust" width="4" height="4" patternUnits="userSpaceOnUse">
+   <circle cx="1" cy="1" r=".92" fill="#ffdfaa"/>
+   <circle cx="3" cy="1" r=".82" fill="#edb56c"/>
+   <circle cx="1" cy="3" r=".78" fill="#ffd28e"/>
+   <circle cx="3" cy="3" r=".94" fill="#fff4d5"/>
+  </pattern>
+ </defs>
+ <path fill="url(#dust)" d="M0 2H6V11.9H14V2H20V26H14V17H6V26H0Z
+ M42 11H36Q35.6 7 32 7Q28 7 28 14T32 21Q35.6 21 36 17H42Q41 26.4 32 26.4Q22 26.4 22 14T32 1.6Q41 1.6 42 11Z
+ M42 2H62V8H55V26H49V8H42Z"/>
+</svg>
